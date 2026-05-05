@@ -1,0 +1,70 @@
+import { useState } from "react";
+    const newProducts = products.map(p =>
+      p.id === selectedProduct
+        ? { ...p, stock: p.stock - quantity }
+        : p
+    );
+
+    setProducts(newProducts);
+
+    setOrders([
+      ...orders,
+      {
+        product: product.name,
+        quantity,
+        date: new Date().toLocaleString()
+      }
+    ]);
+  };
+
+  return (
+    <div className="p-6 max-w-4xl mx-auto">
+      <h1 className="text-2xl font-bold mb-4">환 판매 시스템</h1>
+
+      <h2 className="text-xl mt-4">상품 목록</h2>
+      <ul>
+        {products.map(p => (
+          <li key={p.id} className="border p-2 my-2">
+            {p.name} - {p.price}원 (재고: {p.stock})
+          </li>
+        ))}
+      </ul>
+
+      <h2 className="text-xl mt-4">주문 예약</h2>
+      <select
+        value={selectedProduct}
+        onChange={e => setSelectedProduct(Number(e.target.value))}
+        className="border p-2"
+      >
+        {products.map(p => (
+          <option key={p.id} value={p.id}>
+            {p.name}
+          </option>
+        ))}
+      </select>
+
+      <input
+        type="number"
+        value={quantity}
+        onChange={e => setQuantity(Number(e.target.value))}
+        className="border p-2 mx-2 w-20"
+      />
+
+      <button
+        onClick={handleOrder}
+        className="bg-blue-500 text-white px-4 py-2 rounded"
+      >
+        주문하기
+      </button>
+
+      <h2 className="text-xl mt-4">주문 내역</h2>
+      <ul>
+        {orders.map((o, i) => (
+          <li key={i} className="border p-2 my-2">
+            {o.product} x{o.quantity} ({o.date})
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
